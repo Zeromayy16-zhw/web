@@ -1,0 +1,381 @@
+<!-- base.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Regu ϟϟ{% endblock %}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 0;
+        }
+        
+        .logo {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ff6b35;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+        
+        .nav {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .nav a {
+            color: #ff6b35;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        .nav a:hover {
+            color: #fff;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #ff6b35;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            font-size: 16px;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .btn {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+            width: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+        }
+        
+        .flash-messages {
+            margin-bottom: 20px;
+        }
+        
+        .flash {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .flash.success {
+            background: rgba(40, 167, 69, 0.8);
+            border: 1px solid #28a745;
+        }
+        
+        .flash.error {
+            background: rgba(220, 53, 69, 0.8);
+            border: 1px solid #dc3545;
+        }
+        
+        .requirements {
+            background: rgba(255, 107, 53, 0.1);
+            border-left: 4px solid #ff6b35;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+        
+        .requirements h3 {
+            color: #ff6b35;
+            margin-bottom: 15px;
+        }
+        
+        .requirements ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .requirements li {
+            margin-bottom: 8px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .requirements li:before {
+            content: "⚡";
+            position: absolute;
+            left: 0;
+            color: #ff6b35;
+        }
+        
+        .member-count {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #ff6b35;
+            margin-bottom: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        th {
+            background: rgba(255, 107, 53, 0.2);
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">REGU ϟϟ</div>
+            <div class="subtitle">Tim Elite untuk Misi Khusus</div>
+        </div>
+        
+        <div class="nav">
+            <a href="{{ url_for('home') }}">Beranda</a>
+            <a href="{{ url_for('join') }}">Gabung</a>
+            <a href="{{ url_for('admin') }}">Admin</a>
+        </div>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
+
+<!-- index.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1 style="text-align: center; margin-bottom: 30px; color: #ff6b35;">Selamat Datang di Regu ϟϟ</h1>
+    
+    <div style="text-align: center; margin-bottom: 30px;">
+        <p style="font-size: 1.2rem; line-height: 1.6;">
+            Regu ϟϟ adalah tim elite yang terdiri dari individu-individu terpilih 
+            dengan kemampuan khusus dan dedikasi tinggi. Kami mencari anggota baru 
+            yang siap menghadapi tantangan dan berkontribusi pada misi-misi penting.
+        </p>
+    </div>
+    
+    <div class="requirements">
+        <h3>Persyaratan Anggota:</h3>
+        <ul>
+            <li>Berusia minimal 18 tahun</li>
+            <li>Memiliki dedikasi dan komitmen tinggi</li>
+            <li>Siap bekerja dalam tim</li>
+            <li>Memiliki kemampuan khusus atau keahlian tertentu</li>
+            <li>Siap menghadapi tantangan dan misi sulit</li>
+        </ul>
+    </div>
+    
+    <div style="text-align: center;">
+        <a href="{{ url_for('join') }}" class="btn" style="display: inline-block; text-decoration: none; width: auto; min-width: 200px;">
+            Gabung Sekarang ⚡
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+<!-- join.html -->
+{% extends "base.html" %}
+
+{% block title %}Gabung Regu ϟϟ{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 style="text-align: center; margin-bottom: 30px; color: #ff6b35;">Form Pendaftaran Regu ϟϟ</h1>
+    
+    <form method="POST">
+        <div class="form-group">
+            <label for="nama">Nama Lengkap *</label>
+            <input type="text" id="nama" name="nama" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="umur">Umur *</label>
+            <input type="number" id="umur" name="umur" min="18" max="100" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="motivasi">Motivasi Bergabung *</label>
+            <textarea id="motivasi" name="motivasi" placeholder="Ceritakan mengapa kamu ingin bergabung dengan Regu ϟϟ..." required></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="pengalaman">Pengalaman/Keahlian Khusus</label>
+            <textarea id="pengalaman" name="pengalaman" placeholder="Ceritakan pengalaman atau keahlian khusus yang kamu miliki..."></textarea>
+        </div>
+        
+        <button type="submit" class="btn">Kirim Pendaftaran ⚡</button>
+    </form>
+    
+    <div style="text-align: center; margin-top: 20px;">
+        <p style="color: #ccc; font-size: 0.9rem;">
+            * Field wajib diisi<br>
+            Semua data akan ditinjau oleh tim rekrutmen Regu ϟϟ
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+<!-- success.html -->
+{% extends "base.html" %}
+
+{% block title %}Pendaftaran Berhasil - Regu ϟϟ{% endblock %}
+
+{% block content %}
+<div class="card" style="text-align: center;">
+    <div style="font-size: 4rem; margin-bottom: 20px;">⚡</div>
+    <h1 style="color: #ff6b35; margin-bottom: 20px;">Pendaftaran Berhasil!</h1>
+    
+    <p style="font-size: 1.2rem; line-height: 1.6; margin-bottom: 30px;">
+        Selamat! Pendaftaran kamu telah berhasil dikirim ke tim rekrutmen Regu ϟϟ.
+        <br><br>
+        Tim kami akan meninjau aplikasi kamu dan menghubungi dalam waktu 3-5 hari kerja.
+        <br><br>
+        Bersiaplah untuk tantangan yang menanti! ⚡
+    </p>
+    
+    <div style="margin-top: 30px;">
+        <a href="{{ url_for('home') }}" class="btn" style="display: inline-block; text-decoration: none; width: auto; min-width: 200px; margin-right: 10px;">
+            Kembali ke Beranda
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+<!-- admin.html -->
+{% extends "base.html" %}
+
+{% block title %}Admin - Daftar Pendaftar{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 style="text-align: center; margin-bottom: 30px; color: #ff6b35;">Daftar Pendaftar Regu ϟϟ</h1>
+    
+    <div class="member-count">
+        Total Pendaftar: {{ pendaftar|length }}
+    </div>
+    
+    {% if pendaftar %}
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama</th>
+                        <th>Email</th>
+                        <th>Umur</th>
+                        <th>Tanggal Daftar</th>
+                        <th>Motivasi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in pendaftar %}
+                    <tr>
+                        <td>{{ p.id }}</td>
+                        <td>{{ p.nama }}</td>
+                        <td>{{ p.email }}</td>
+                        <td>{{ p.umur }}</td>
+                        <td>{{ p.tanggal_daftar }}</td>
+                        <td style="max-width: 200px; word-wrap: break-word;">{{ p.motivasi[:100] }}{% if p.motivasi|length > 100 %}...{% endif %}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 40px; color: #ccc;">
+            <p>Belum ada pendaftar.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
